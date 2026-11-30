@@ -26,7 +26,7 @@ jobs:
   build:
     name: Build distributions
     runs-on: ubuntu-latest
-    
+
     # We want to track the commit we use to build, so we use the same commit to test
     outputs:
       source_sha: ${{ steps.source.outputs.sha }}
@@ -157,6 +157,19 @@ jobs:
       - name: Run tests
         working-directory: /tmp
         run: python -m pytest -v --color=yes --durations=10 --import-mode=importlib "$GITHUB_WORKSPACE"
+=======
+          assert Version(module.__version__) == Version(installed_version), (
+            f"{module.__version__=}, {installed_version=}"
+          )
+          PY
+
+      - name: Run tests
+        # Use isolated directory and --import-mode=importlib to avoid hiding
+        # packing bugs by running in checked out repo
+        working-directory: /tmp
+        # just run "build-time" tests, copied from conda-forge
+        run: python -m pytest -v --color=yes --durations=10 --import-mode=importlib "$GITHUB_WORKSPACE/devtools/scripts/test_openff_nagl.py"
+>>>>>>> upstream/release/0.6.1
 
   publish:
     name: Publish to PyPI
