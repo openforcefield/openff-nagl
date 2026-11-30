@@ -9,6 +9,7 @@ on:
   schedule:
     # weekly tests, Sundays at midnight
     - cron: "0 0 * * 0"
+  workflow_dispatch:
 
 concurrency:
   # Specific group naming so CI is only cancelled

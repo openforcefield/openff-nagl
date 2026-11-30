@@ -9,6 +9,7 @@ on:
   schedule:
     # weekly tests, Sundays at midnight
     - cron: "0 0 * * 0"
+  workflow_dispatch:
 
 concurrency:
   # Specific group naming so CI is only cancelled
@@ -77,8 +78,8 @@ jobs:
     - name: Python information
       run: |
         which python
-        conda info
-        conda list
+        micromamba info
+        micromamba list
 
     - name: Check toolkit installations
       shell: bash -l -c "python -u {0}"
