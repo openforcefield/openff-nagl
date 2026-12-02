@@ -9,6 +9,7 @@ on:
   schedule:
     # weekly tests, Sundays at midnight
     - cron: "0 0 * * 0"
+  workflow_dispatch:
 
 concurrency:
   # Specific group naming so CI is only cancelled
@@ -22,6 +23,7 @@ defaults:
 
 env:
   OE_LICENSE: ${{ github.workspace }}/oe_license.txt
+  GLIBC_TUNABLES: glibc.rtld.execstack=2
 
 jobs:
   main_tests:
@@ -30,7 +32,7 @@ jobs:
     strategy:
         fail-fast: false
         matrix:
-          os: [macOS-latest, ubuntu-latest]
+          os: ${{ fromJSON(github.event_name == 'schedule' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
           python-version: ["3.12", "3.13", "3.14"]
           include-openeye: [false, true]
           include-dgl: [false, true]
