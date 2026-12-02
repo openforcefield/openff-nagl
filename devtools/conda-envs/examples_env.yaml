@@ -30,8 +30,8 @@ dependencies:
   - pyarrow
 
   # gcn
-  - dgl >=1.0
-  - pytorch
+  - dgl >=2.3
+  - pytorch >=2.3
   - pytorch-lightning
   - tensorboard
 
