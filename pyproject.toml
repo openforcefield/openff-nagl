@@ -25,11 +25,22 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
 ]
 dynamic = [ "version" ]
-
-optional-dependencies.doc = [
-  "openff-sphinx-theme @ git+https://github.com/openforcefield/openff-sphinx-theme.git@main",
-  "sphinx>=1.8",
+dependencies = [
+"openff-toolkit",
+"openff-nagl-models",
+"click",
+"click-option-group",
+"tqdm",
+"pydantic ==2.*",
+"torch >=2.6",
+"pytorch-lightning",
+"rdkit",
 ]
+# TODO: Add back if/when this is on PyPI?
+# optional-dependencies.doc = [
+#   "openff-sphinx-theme @ git+https://github.com/openforcefield/openff-sphinx-theme.git@main",
+#   "sphinx>=1.8",
+# ]
 optional-dependencies.test = [
   "pytest>=6",
   "pytest-cov>=3",
