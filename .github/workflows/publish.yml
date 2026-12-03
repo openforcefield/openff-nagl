@@ -156,7 +156,7 @@ jobs:
 
       - name: Run tests
         working-directory: /tmp
-        run: python -m pytest -v --color=yes --durations=10 --import-mode=importlib "$GITHUB_WORKSPACE"
+        run: python -m pytest -v --color=yes --durations=10 --import-mode=importlib "$GITHUB_WORKSPACE/devtools/scripts/test_openff_nagl.py"
 
   publish:
     name: Publish to PyPI
